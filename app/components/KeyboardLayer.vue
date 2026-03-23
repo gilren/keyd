@@ -24,7 +24,7 @@ const gutterIndices = new Set(
     <div class="keyboard">
       <template v-for="(key, idx) in keys.flat()" :key="idx">
         <div v-if="gutterIndices.has(idx)" class="gutter" />
-        <Key :class="['key', `keypos-${idx}`]" :text="key" />
+        <KeyboardKey :class="['key', `keypos-${idx}`]" :text="key" />
       </template>
     </div>
   </div>

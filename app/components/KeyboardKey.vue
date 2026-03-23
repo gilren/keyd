@@ -1,74 +1,33 @@
 <script setup lang="ts">
 import SvgIcon from "@jamescoyle/vue-icon";
+import * as mdiIcons from "@mdi/js";
+import type { Key } from "~/types";
 
 const props = defineProps<{ text: Key }>();
 
-import {
-  mdiAppleKeyboardControl,
-  mdiAppleKeyboardOption,
-  mdiAppleKeyboardShift,
-  mdiArrowDown,
-  mdiArrowLeft,
-  mdiArrowRight,
-  mdiArrowUp,
-  mdiBackspaceOutline,
-  mdiBackspaceReverseOutline,
-  mdiContentCopy,
-  mdiContentCut,
-  mdiContentPaste,
-  mdiFormatVerticalAlignBottom,
-  mdiFormatVerticalAlignTop,
-  mdiKeyboardSpace,
-  mdiKeyboardTab,
-  mdiMonitorScreenshot,
-  mdiPlay,
-  mdiRedo,
-  mdiStop,
-  mdiUndo,
-  mdiVolumeMinus,
-  mdiVolumeMute,
-  mdiVolumePlus,
-} from "@mdi/js";
-import type { Key } from "~/types";
+function getMdiIcon(key: Key): string | null {
+  if (isSpecial(key)) return null;
+  const str = isMod(key) ? key.t : key;
+  if (!str) return null;
 
-const mdiMap: Record<string, string> = {
-  "$$mdi:apple-keyboard-option$$": mdiAppleKeyboardOption,
-  "$$mdi:apple-keyboard-control$$": mdiAppleKeyboardControl,
-  "$$mdi:apple-keyboard-shift$$": mdiAppleKeyboardShift,
-  "$$mdi:volume-plus$$": mdiVolumePlus,
-  "$$mdi:volume-minus$$": mdiVolumeMinus,
-  "$$mdi:volume-mute$$": mdiVolumeMute,
-  "$$mdi:keyboard-space$$": mdiKeyboardSpace,
-  "$$mdi:keyboard-tab$$": mdiKeyboardTab,
-  "$$mdi:backspace-outline$$": mdiBackspaceOutline,
-  "$$mdi:backspace-reverse-outline$$": mdiBackspaceReverseOutline,
-  "$$mdi:monitor-screenshot$$": mdiMonitorScreenshot,
-  "$$mdi:redo$$": mdiRedo,
-  "$$mdi:undo$$": mdiUndo,
-  "$$mdi:content-paste$$": mdiContentPaste,
-  "$$mdi:content-copy$$": mdiContentCopy,
-  "$$mdi:content-cut$$": mdiContentCut,
-  "$$mdi:arrow-left$$": mdiArrowLeft,
-  "$$mdi:arrow-right$$": mdiArrowRight,
-  "$$mdi:arrow-up$$": mdiArrowUp,
-  "$$mdi:arrow-down$$": mdiArrowDown,
-  "$$mdi:format-vertical-align-bottom$$": mdiFormatVerticalAlignBottom,
-  "$$mdi:format-vertical-align-top$$": mdiFormatVerticalAlignTop,
-  "$$mdi:play$$": mdiPlay,
-  "$$mdi:stop$$": mdiStop,
-};
+  const match = str.match(/^\$\$mdi:(.+)\$\$$/);
+  if (!match) return null;
 
+  const camelCase = match[1]?.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  if (!camelCase) return null;
+
+  const exportName = `mdi${camelCase[0]?.toUpperCase()}${camelCase.slice(1)}`;
+
+  if (!(exportName in mdiIcons)) return null;
+
+  // biome-ignore lint/performance/noDynamicNamespaceImportAccess: dynamic icon lookup is intentional
+  return mdiIcons[exportName as keyof typeof mdiIcons];
+}
 const isString = (key: Key): key is string => typeof key === "string";
 const isMod = (key: Key): key is { t: string; h: string } =>
   typeof key === "object" && "t" in key;
 const isSpecial = (key: Key): key is { type: string } =>
   typeof key === "object" && "type" in key;
-
-function getMdiIcon(key: Key) {
-  const str = isMod(key) ? key.t : key;
-  if (!str) return null;
-  return mdiMap[str] ?? null;
-}
 
 const iconPath = computed(() => getMdiIcon(props.text));
 </script>
@@ -192,8 +151,7 @@ svg {
   transform: var(--transform-outer);
 }
 
-/* ── Grid column anchors ─────────────────────────────────
- * Position specific keys at grid boundaries              */
+/* ── Grid column anchors ─────────────────────────────────*/
 .keypos-28 {
   grid-column-start: 1;
 }
@@ -207,15 +165,13 @@ svg {
   grid-column-start: 0;
 }
 
-/* ── Position adjustments ───────────────────────────────
- * Fine-tune specific key positions                       */
+/* ── Position adjustments ─────────────────────────────── */
 .keypos-40,
 .keypos-45 {
   transform: var(--transform-thumb-edge);
 }
 
-/* ── Thumb cluster layout ───────────────────────────────
- * Rotated angles and extended height for ergonomics      */
+/* ── Thumb cluster layout ─────────────────────────────── */
 .keypos-41 {
   transform: var(--transform-thumb-angle-right);
 }

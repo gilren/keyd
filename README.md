@@ -7,9 +7,7 @@ A mobile web app that renders static visual representations of QMK keyboard conf
 ## Current Limitations
 
 - **Static visualization only** - No user interaction or keyboard input
-- **Hardcoded config source** - Currently only compatible with a Corne V4.1 (LAYOUT_split_3x6_3_ex2)  - [gilren/qmk-config](https://github.com/gilren/qmk-config/blob/main/corne_keymap.yaml)
-- **Fixed icon mapping** - MDI icons are hard-coded, not dynamic or configurable
-
+- **Hardcoded config source** - Currently only compatible with a Corne V4.1 (LAYOUT_split_3x6_3_ex2) - [gilren/qmk-config](https://github.com/gilren/qmk-config/blob/main/corne_keymap.yaml)
 ## Tech Stack
 
 - **Framework**: Nuxt.js 4.x
