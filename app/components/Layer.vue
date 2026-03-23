@@ -30,9 +30,8 @@ const gutterIndices = new Set(
   </div>
 </template>
 
-<style>
+<style scoped>
 .layer {
-  margin-block: 20px;
   font-family:
     SFMono-Regular,
     Consolas,
@@ -47,14 +46,27 @@ const gutterIndices = new Set(
 h2 {
   text-align: center;
   color: #dddfe1;
+  margin-bottom: 20px;
 }
 
 .keyboard {
   display: grid;
   grid-auto-columns: 1fr;
-  grid-template-columns: repeat(7, 52px) 50px repeat(7, 52px);
-  grid-template-rows: repeat(3, 52px);
+  grid-template-columns: repeat(7, clamp(26px, 5vw, 52px)) 50px repeat(
+      7,
+      clamp(26px, 5vw, 52px)
+    );
+  grid-template-rows: repeat(3, 1fr);
   gap: 10px;
   justify-content: center;
+}
+
+@media (orientation: landscape) and (hover: none) {
+  .layer {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }
 </style>

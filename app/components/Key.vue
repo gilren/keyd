@@ -91,7 +91,6 @@ const iconPath = computed(() => getMdiIcon(props.text));
         v-if="getMdiIcon(text.h)"
         type="mdi"
         :path="getMdiIcon(text.h)"
-        size="14"
         class="key-icon"
       />
       <span v-else>
@@ -100,15 +99,14 @@ const iconPath = computed(() => getMdiIcon(props.text));
     </span>
   </div>
 </template>
-<style>
-:root {
+<style scoped>
+.key {
   --key-bg: #dddfe1;
   --key-border: #c9cccf;
   --key-overlay: #f6f8fa;
   --key-held-bg: #d4c4c4;
   --key-held-overlay: #fdd;
-  --key-width: 52px;
-  --key-height: 52px;
+
   --key-radius: 10px;
   --key-thumb-height: 80px;
   --transform-col-3: translate(0, -10px);
@@ -121,18 +119,17 @@ const iconPath = computed(() => getMdiIcon(props.text));
   --transform-thumb-angle-left: rotate(-15deg);
   --transform-thumb-angle-right: rotate(15deg);
   --transform-thumb-edge: translate(0, -10px);
-}
 
-.key {
   background: var(--key-bg);
-  width: var(--key-width);
-  height: var(--key-height);
+
   border-radius: var(--key-radius);
   display: grid;
   place-content: center;
   position: relative;
   border: 1px solid var(--key-border);
   color: black;
+  text-align: center;
+  aspect-ratio: 1/1;
 
   &::after {
     content: "";
@@ -226,12 +223,14 @@ svg {
 .keypos-42 {
   transform: var(--transform-thumb-right);
   grid-row: span 2;
+  aspect-ratio: unset;
   height: var(--key-thumb-height);
 }
 
 .keypos-43 {
   transform: var(--transform-thumb-left);
   grid-row: span 2;
+  aspect-ratio: unset;
   height: var(--key-thumb-height);
 }
 .keypos-44 {
@@ -253,5 +252,11 @@ svg {
   right: 0;
   margin: auto;
   text-align: center;
+  transform: translateY(2px);
+
+  svg {
+    width: 10px;
+    height: 10px;
+  }
 }
 </style>
