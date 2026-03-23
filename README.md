@@ -1,75 +1,28 @@
-# Nuxt Minimal Starter
+# keyd
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**QMK Keyboard Layout Visualizer for Mobile**
 
-## Setup
+A mobile web app that renders static visual representations of QMK keyboard configurations from YAML files, similar to [keymap-drawer](https://github.com/caksoylar/keymap-drawer) but as an HTML visualization instead of an SVG.
 
-Make sure to install dependencies:
+## Current Limitations
 
-```bash
-# npm
-npm install
+- **Static visualization only** - No user interaction or keyboard input
+- **Hardcoded config source** - Currently only compatible with a Corne V4.1 (LAYOUT_split_3x6_3_ex2)  - [gilren/qmk-config](https://github.com/gilren/qmk-config/blob/main/corne_keymap.yaml)
+- **Fixed icon mapping** - MDI icons are hard-coded, not dynamic or configurable
 
-# pnpm
-pnpm install
+## Tech Stack
 
-# yarn
-yarn install
+- **Framework**: Nuxt.js 4.x
+- **UI Library**: Vue 3.5.30 + Vue Router 5
+- **Mobile**: Capacitor 8.x (Android)
+- **Language**: TypeScript
+- **Parsing**: js-yaml
+- **Icons**: @jamescoyle/vue-icon + @mdi/
 
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Build Process
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+bunx nuxt generate
+bunx cap sync
+bunx cap open android
 ```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
